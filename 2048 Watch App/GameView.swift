@@ -11,9 +11,9 @@ struct GameView: View {
     private let gridSpacing: CGFloat = 4
 
     var body: some View {
-        VStack(spacing: 6) {
-            header
+        VStack(spacing: 0) {
             gridView
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .overlay(gameOverOverlay)
         }
         .focusable(true)
@@ -26,25 +26,11 @@ struct GameView: View {
         .onTapGesture { withAnimation { vm.performMove() } }
         .gesture(swipeGestures)
         .padding(6)
-    }
-
-    private var header: some View {
-        HStack {
-            Image(systemName: vm.selectedDirection.symbolName)
-                .font(.system(size: 14, weight: .semibold))
-                .frame(width: 22)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Score: \(vm.score)")
-                    .font(.system(.caption2, design: .rounded))
-                Text("Best: \(vm.highScore)")
-                    .font(.system(.caption2, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
+        .alert("Game Over", isPresented: .constant(vm.isGameOver)) {
             Button("Restart") { withAnimation { vm.restart() } }
-                .buttonStyle(.bordered)
-                .font(.system(.caption2))
-                .padding(.leading, 4)
+            Button("Home", role: .cancel) { }
+        } message: {
+            Text("Final Score: \(vm.score)\nBest: \(vm.highScore)")
         }
     }
 
@@ -58,8 +44,12 @@ struct GameView: View {
                         ForEach(0..<4, id: \.self) { c in
                             let value = vm.grid[r][c]
                             let merged = vm.mergedPositions.contains(Position(row: r, col: c))
+                            let delta = vm.movementDeltas[Position(row: r, col: c)]
+                            let offsetX = delta.map { -CGFloat($0.dc) * (tileSize + gridSpacing) } ?? 0
+                            let offsetY = delta.map { -CGFloat($0.dr) * (tileSize + gridSpacing) } ?? 0
                             TileView(value: value, isMerged: merged)
                                 .frame(width: tileSize, height: tileSize)
+                                .offset(x: offsetX, y: offsetY)
                                 .transition(.scale.combined(with: .opacity))
                         }
                     }
@@ -91,7 +81,7 @@ struct GameView: View {
                         Text("2048! Keep going…")
                             .font(.system(.caption2, design: .rounded))
                             .padding(6)
-                            .background(.ultraThinMaterial)
+                            .background(Color.black.opacity(0.2))
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                             .padding(.top, 4)
                     }

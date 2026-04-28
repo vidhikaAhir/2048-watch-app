@@ -124,11 +124,11 @@ public struct GameLogic {
         case .left:
             return grid[index]
         case .right:
-            return grid[index].reversed()
+            return Array(grid[index].reversed())
         case .up:
             return (0..<size).map { grid[$0][index] }
         case .down:
-            return (0..<size).map { grid[$0][index] }.reversed()
+            return Array((0..<size).map { grid[$0][index] }.reversed())
         }
     }
 
@@ -137,11 +137,11 @@ public struct GameLogic {
         case .left:
             grid[index] = newLine
         case .right:
-            grid[index] = newLine.reversed()
+            grid[index] = Array(newLine.reversed())
         case .up:
             for r in 0..<size { grid[r][index] = newLine[r] }
         case .down:
-            let rev = newLine.reversed()
+            let rev = Array(newLine.reversed())
             for (r, v) in rev.enumerated() { grid[r][index] = v }
         }
     }

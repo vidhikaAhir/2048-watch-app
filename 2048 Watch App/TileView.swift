@@ -12,8 +12,8 @@ struct TileView: View {
     private func background(for value: Int) -> Color {
         switch value {
         case 0: return Color(white: 0.2, opacity: 0.2)
-        case 2: return Color("Tile2", bundle: .main, default: Color(red: 0.93, green: 0.89, blue: 0.85))
-        case 4: return Color("Tile4", bundle: .main, default: Color(red: 0.93, green: 0.88, blue: 0.78))
+        case 2: return Color(red: 0.93, green: 0.89, blue: 0.85)
+        case 4: return Color(red: 0.93, green: 0.88, blue: 0.78)
         case 8: return Color.orange
         case 16: return Color(red: 0.97, green: 0.58, blue: 0.39)
         case 32: return Color(red: 0.96, green: 0.49, blue: 0.37)
